@@ -1,103 +1,103 @@
 import Image from "next/image";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <main className="min-h-screen bg-gradient-to-b from-white to-amber-50">
+      <header className="flex items-center justify-between px-6 py-4">
+        <div className="flex items-center gap-2">
+          <span className="font-semibold text-xl">نظام المصادقة</span>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+        <nav className="flex items-center gap-3">
+          <Link
+            href="/login"
+            className="px-4 py-2 rounded-md bg-purple-600 text-white hover:bg-purple-700 transition"
+          >
+            تسجيل الدخول
+          </Link>
+          <Link
+            href="/dashboard"
+            className="px-4 py-2 rounded-md border border-purple-200 text-purple-700 hover:bg-purple-50 transition"
+          >
+            لوحة التحكم
+          </Link>
+        </nav>
+      </header>
+
+      <section className="px-6 lg:px-12 py-12 grid lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <h1 className="text-4xl lg:text-6xl font-bold leading-tight mb-4">
+            أهلاً بك في تجربة تسوّق عصرية وآمنة
+          </h1>
+          <p className="text-gray-600 text-lg mb-6">
+            سجّل دخولك بسهولة، وتمتّع بتجربة مخصصة مع حماية كاملة لبياناتك
+            باستخدام ملفات تعريف ارتباط آمنة.
+          </p>
+          <div className="flex items-center gap-3">
+            <Link
+              href="/login"
+              className="px-5 py-3 rounded-md bg-purple-600 text-white font-semibold hover:bg-purple-700 transition"
+            >
+              ابدأ الآن
+            </Link>
+            <Link
+              href="/dashboard"
+              className="px-5 py-3 rounded-md border border-purple-200 text-purple-700 hover:bg-purple-50 transition"
+            >
+              استكشف اللوحة
+            </Link>
+          </div>
+        </div>
+        <div className="flex justify-center">
+          <Image src="/image.png" alt="Hero" width={520} height={520} />
+        </div>
+      </section>
+
+      <section className="px-6 lg:px-12 pb-16">
+        <div className="grid md:grid-cols-3 gap-6">
+          <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-md transition">
+            <div className="w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center mb-4">
+              <Image src="/globe.svg" alt="globe" width={20} height={20} />
+            </div>
+            <h3 className="font-semibold text-lg mb-2">تجربة سلسة</h3>
+            <p className="text-gray-600">
+              تصفّح سريع وسهل مع واجهة حديثة تدعم جميع الشاشات.
+            </p>
+          </div>
+          <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-md transition">
+            <div className="w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center mb-4">
+              <Image src="/window.svg" alt="window" width={20} height={20} />
+            </div>
+            <h3 className="font-semibold text-lg mb-2">أمان متقدم</h3>
+            <p className="text-gray-600">
+              تخزين التوكن في كوكي HttpOnly لحماية بياناتك من محاولات الاختراق.
+            </p>
+          </div>
+          <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm hover:shadow-md transition">
+            <div className="w-10 h-10 rounded-lg bg-purple-50 flex items-center justify-center mb-4">
+              <Image src="/file.svg" alt="file" width={20} height={20} />
+            </div>
+            <h3 className="font-semibold text-lg mb-2">تكامل مرن</h3>
+            <p className="text-gray-600">
+              تكامل مباشر مع واجهات Yeshtery لعرض معلومات المستخدم والطلبات.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer className="px-6 lg:px-12 py-8 border-t bg-white text-gray-500 text-sm">
+        <div className="flex items-center justify-between">
+          <span>© {new Date().getFullYear()} نظام المصادقة</span>
+          <div className="flex items-center gap-4">
+            <Link href="/login" className="hover:text-gray-700">
+              الدخول
+            </Link>
+            <Link href="/dashboard" className="hover:text-gray-700">
+              اللوحة
+            </Link>
+          </div>
+        </div>
       </footer>
-    </div>
+    </main>
   );
 }
